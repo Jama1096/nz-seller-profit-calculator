@@ -1,0 +1,20 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NZ Seller Profit Calculator</title>
+<h1>Profit per sale (NZD)</h1>
+<p>For GST-registered sellers. Enter amounts including GST. Assumes GST is in every cost, so check yours.</p>
+<p><label>Selling price <input id="p" type="number" value="40"></label></p>
+<p><label>Product and shipping cost <input id="c" type="number" value="15"></label></p>
+<p><label>Payment fees <input id="f" type="number" value="1.5"></label></p>
+<p><label>Ad spend per sale <input id="a" type="number" value="10"></label></p>
+<p>Profit after GST: $<strong id="out"></strong></p>
+<script>
+const v = id => Number(document.getElementById(id).value);
+function calc() {
+  const profit = (v('p') - v('c') - v('f') - v('a')) / 1.15;
+  document.getElementById('out').textContent = profit.toFixed(2);
+}
+document.addEventListener('input', calc);
+calc();
+</script>
